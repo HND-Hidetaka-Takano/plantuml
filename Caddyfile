@@ -1,0 +1,9 @@
+{
+	# IP アドレスでのアクセス時は SNI が送られないため、使用する証明書を明示する
+	default_sni {$SERVER_IPADDR}
+}
+
+{$SERVER_IPADDR}:8443, localhost:8443 {
+	tls internal
+	reverse_proxy plantuml:8080
+}

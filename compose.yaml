@@ -1,0 +1,24 @@
+services:
+  plantuml:
+    image: plantuml/plantuml-server:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    environment:
+      SERVER_IPADDR: ${SERVER_IPADDR:?SERVER_IPADDR is not set (.env)}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - plantuml
+
+volumes:
+  caddy_data:
+  caddy_config:
